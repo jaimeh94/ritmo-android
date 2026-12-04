@@ -114,7 +114,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void exportFile(String name,String data){
             if(!name.equals("Aviso-Ritmo.ics")&&!name.equals("Ritmo-historial.csv")&&!name.equals("Ritmo-copia.json"))return;
             runOnUiThread(()->{
-                try(java.io.OutputStream temp=openFileOutput("pending-export",MODE_PRIVATE)){temp.write(data.getBytes(StandardCharsets.UTF_8));}catch(Exception e){Toast.makeText(this,"Error al preparar archivo",Toast.LENGTH_LONG).show();return;}
+                try(java.io.OutputStream temp=openFileOutput("pending-export",MODE_PRIVATE)){temp.write(data.getBytes(StandardCharsets.UTF_8));}catch(Exception e){Toast.makeText(MainActivity.this,"Error al preparar archivo",Toast.LENGTH_LONG).show();return;}
                 Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                     .setType(name.endsWith(".ics")?"text/calendar":name.endsWith(".json")?"application/json":"text/csv").putExtra(Intent.EXTRA_TITLE,name);
                 startActivityForResult(intent,1);
@@ -131,7 +131,7 @@ public class MainActivity extends Activity {
                 StringBuilder body=new StringBuilder(); char[] buf=new char[8192]; int n;
                 while((n=reader.read(buf))!=-1) body.append(buf,0,n);
                 web.evaluateJavascript("restoreText("+JSONObject.quote(body.toString())+")",null);
-            }catch(Exception e){Toast.makeText(this,"No se pudo leer la copia",Toast.LENGTH_LONG).show();}
+            }catch(Exception e){Toast.makeText(MainActivity.this,"No se pudo leer la copia",Toast.LENGTH_LONG).show();}
             return;
         }
         if(request!=1)return;
@@ -140,9 +140,9 @@ public class MainActivity extends Activity {
                 try(OutputStream out=getContentResolver().openOutputStream(data.getData())){
                     try(java.io.InputStream input=openFileInput("pending-export")){byte[] buf=new byte[8192];int count;while((count=input.read(buf))!=-1)out.write(buf,0,count); }
                 }
-                Toast.makeText(this,"Archivo guardado",Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this,"Archivo guardado",Toast.LENGTH_SHORT).show();
             }
-        } catch(Exception e){Toast.makeText(this,"No se pudo guardar el archivo",Toast.LENGTH_LONG).show();}
+        } catch(Exception e){Toast.makeText(MainActivity.this,"No se pudo guardar el archivo",Toast.LENGTH_LONG).show();}
         finally {deleteFile("pending-export");}
     }
 }
