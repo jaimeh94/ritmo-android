@@ -1,4 +1,5 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ritmo · Mis hábitos</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#193e34;font:16px 'DM Sans',system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 18px}header{font-weight:800;font-size:24px;border-bottom:1px solid #ccd4ca;padding-bottom:18px}h1{font:normal clamp(38px,7vw,62px) Georgia;margin:26px 0 16px}section{background:white;border:1px solid #d8ded6;border-radius:18px;padding:20px;margin:14px 0}section.hero{color:#fff;background:#174939}progress{width:100%;accent-color:#bde477;height:14px}button,input{font:inherit;padding:10px;border-radius:10px;border:1px solid #bccdc0}button{cursor:pointer;background:#edf3e9;color:#183e32}form,.nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input[type=text]{flex:1;min-width:130px}.row{padding:12px 0;border-top:1px solid #e2e7df}.row label{flex:1;overflow-wrap:anywhere}.row input{width:20px;height:20px;vertical-align:middle;accent-color:#245c40}.nav{justify-content:space-between}h2{font:normal 27px Georgia;margin:0 0 14px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.week button{padding:10px 0;font-size:13px}.week b{display:block;font-size:20px}.sel{outline:2px solid #28614a}button:disabled{opacity:.45;cursor:default}small{display:block;margin:10px 0;color:#53665d}</style><main><header>◉ Ritmo</header><h1>Mis hábitos</h1><div class="nav"><button id="prev" aria-label="Semana anterior">←</button><strong id="month"></strong><button id="next" aria-label="Semana siguiente">→</button></div><section><div class="week" id="week"></div><small>Marcas diarias debajo de cada fecha</small><button id="today">Volver a hoy</button></section><section class="hero"><h2 id="caption"></h2><p id="summary"></p><progress id="bar" max="100"></progress></section><section><h2>Rutina diaria</h2><div id="list"></div><form id="form"><input id="nameField" type="text" required maxlength="80" aria-label="Nombre del hábito" placeholder="Ej. Leer durante 15 minutos"><button>Agregar hábito</button></form></section><small>Tu historial se guarda en este navegador.</small><p role="status" id="notice"></p></main><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ritmo · Mis hábitos</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#193e34;font:16px 'DM Sans',system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 18px}header{font-weight:800;font-size:24px;border-bottom:1px solid #ccd4ca;padding-bottom:18px}h1{font:normal clamp(38px,7vw,62px) Georgia;margin:26px 0 16px}section{background:white;border:1px solid #d8ded6;border-radius:18px;padding:20px;margin:14px 0}section.hero{color:#fff;background:#174939}progress{width:100%;accent-color:#bde477;height:14px}button,input{font:inherit;padding:10px;border-radius:10px;border:1px solid #bccdc0}button{cursor:pointer;background:#edf3e9;color:#183e32}form,.nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input[type=text]{flex:1;min-width:130px}.row{padding:12px 0;border-top:1px solid #e2e7df}.row label{flex:1;overflow-wrap:anywhere}.row input{width:20px;height:20px;vertical-align:middle;accent-color:#245c40}.nav{justify-content:space-between}h2{font:normal 27px Georgia;margin:0 0 14px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.week button{padding:10px 0;font-size:13px}.week b{display:block;font-size:20px}.sel{outline:2px solid #28614a}button:disabled{opacity:.45;cursor:default}small{display:block;margin:10px 0;color:#53665d}</style><main><header>◉ Ritmo</header><h1>Mis hábitos</h1><div class="nav"><button id="prev" aria-label="Semana anterior">←</button><strong id="month"></strong><button id="next" aria-label="Semana siguiente">→</button></div><section><div class="week" id="week"></div><small>Marcas diarias debajo de cada fecha</small><button id="today">Volver a hoy</button></section><section class="hero"><h2 id="caption"></h2><p id="summary"></p><progress id="bar" max="100"></progress></section><section><h2>Rutina diaria</h2><div id="list"></div><form id="form"><input id="nameField" type="text" required maxlength="80" aria-label="Nombre del hábito" placeholder="Ej. Leer durante 15 minutos"><button>Agregar hábito</button></form></section><small>Tu historial se guarda en este navegador.</small><p role="status" id="notice"></p></main><dialog id="reminderDialog" aria-labelledby="remTitle"><form id="remForm"><h2 id="remTitle">Recordarme</h2><p id="remHabit"></p><label>Hora del aviso <input id="remTime" type="time" value="08:00" required></label><fieldset id="remDays"><legend>D&iacute;as del aviso</legend></fieldset><small>Guarda el archivo e imp&oacute;rtalo en tu calendario para activar el recordatorio.</small><button>Guardar recordatorio</button><button type="button" id="remCancel">Cancelar</button></form></dialog>
+<style>#reminderDialog{width:min(92vw,420px);border:0;border-radius:18px;background:var(--paper);color:var(--dark);padding:22px}#remForm{display:grid;gap:12px}#remDays label{display:inline-block;padding:5px}#remDays{border:1px solid #aaa;border-radius:10px}.doneMark{display:inline-grid;place-items:center;background:#167446;color:white;border-radius:50%;width:1.5em;height:1.5em;font-weight:800;margin-right:.45em}</style><script>
 const $=id=>document.getElementById(id), key='ritmo-habitos-v1';
 function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function shift(d,n){let v=new Date(d);v.setDate(v.getDate()+n);return v}
@@ -9,7 +10,7 @@ function render(){let day=dateKey(selected),now=dateKey(new Date()),monday=shift
 $('month').textContent=monday.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});$('next').disabled=dateKey(shift(monday,7))>now;$('week').replaceChildren();
 for(let i=0;i<7;i++){let d=shift(monday,i),k=dateKey(d),b=document.createElement('button'),num=document.createElement('b');b.textContent=d.toLocaleDateString('es-CO',{weekday:'short'});num.textContent=d.getDate();b.append(num,String(habits.filter(h=>h.days.includes(k)).length)+' ✓');b.disabled=k>now;b.className=k===day?'sel':'';b.onclick=()=>{selected=d;render()};$('week').append(b)}
 $('caption').textContent=day===now?'Mi progreso de hoy':selected.toLocaleDateString('es-CO',{day:'numeric',month:'long'});$('summary').textContent=done+' de '+active.length+' hábitos cumplidos';$('bar').value=active.length?100*done/active.length:0;$('form').hidden=day!==now;$('form').style.display=day===now?'flex':'none';$('list').replaceChildren();if(!active.length)$('list').textContent=day===now?'Agrega tu primer hábito para comenzar.':'Sin hábitos para esta fecha.';
-for(const h of active){let row=document.createElement('div'),label=document.createElement('label'),check=document.createElement('input');row.className='row';check.type='checkbox';check.checked=h.days.includes(day);check.onchange=()=>save(habits.map(x=>x===h?{...x,days:check.checked?[...x.days,day]:x.days.filter(k=>k!==day)}:x));label.append(check,' '+h.name);row.append(label);if(day===now&&!h.end){let b=document.createElement('button');b.textContent='Archivar';b.onclick=()=>{if(confirm('¿Archivar este hábito a partir de mañana? Se conservará el historial.'))save(habits.map(x=>x===h?{...x,end:dateKey(shift(new Date(),1))}:x))};row.append(b)}$('list').append(row)}}
+for(const h of active){let row=document.createElement('div'),label=document.createElement('label'),check=document.createElement('input');row.className='row';check.type='checkbox';check.checked=h.days.includes(day);check.onchange=()=>save(habits.map(x=>x===h?{...x,days:check.checked?[...x.days,day]:x.days.filter(k=>k!==day)}:x));label.append(check,' '+h.name);row.append(label);$('list').append(row)}}
 $('form').onsubmit=e=>{e.preventDefault();let name=$('nameField').value.trim();if(name&&save([...habits,{name,start:dateKey(new Date()),days:[]}]))$('form').reset()};$('prev').onclick=()=>{selected=shift(selected,-7);render()};$('next').onclick=()=>{selected=new Date(Math.min(+shift(selected,7),Date.now()));render()};$('today').onclick=()=>{selected=new Date();render()};render()
 </script><style>body{background:#f4f7f5;color:#173c30}main{max-width:960px}header{color:#167356;letter-spacing:-1px}h1,h2{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:-.045em}select{padding:10px;border:1px solid #bccdc0;border-radius:10px;background:white;color:inherit;font:inherit}.scroll{overflow-x:auto;margin:20px 0}#heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;grid-auto-flow:column;gap:3px}#heat button{border:0;padding:0;border-radius:3px}.row label small{margin-left:29px}.row label{min-width:45%}.hero{background:linear-gradient(115deg,#103d31,#237654)!important}@media(max-width:520px){.row button{font-size:13px;padding:8px}form input{min-width:100%!important}section{padding:14px}}</style><script>
 const freq=document.createElement('select');
@@ -21,17 +22,32 @@ $('list').parentElement.after(activity);
 activity.innerHTML='<h2>Mi constancia</h2><label>Ver actividad <select id="filter"></select></label><div class="scroll"><div id="heat"></div></div><small>\u00daltimas 52 semanas \u00b7 M\u00e1s oscuro indica m\u00e1s registros. Toca un d\u00eda para revisarlo.</small><button id="export">Exportar historial CSV</button>';
 const oldRender=render;
 const dayNumber=k=>Date.parse(k+'T00:00:00Z')/86400000;
-const scheduled=(h,k)=>h.frequency!=='alternate'||(dayNumber(k)-dayNumber(h.start))%2===0;
+function scheduleAt(h,k){
+ const periods=h.scheduleHistory||[];
+ for(let i=periods.length-1;i>=0;i--)if(periods[i].from<=k)return periods[i];
+ return {from:h.start,frequency:h.frequency||'daily'};
+}
+const scheduled=(h,k)=>{const rule=scheduleAt(h,k);return rule.frequency!=='alternate'||(dayNumber(k)-dayNumber(rule.from))%2===0};
 function weekCount(h,k){const d=new Date(k+'T12:00:00'),mon=dateKey(shift(d,-((d.getDay()+6)%7)));return h.days.filter(x=>x>=mon&&x<=k).length}
+let reminderHabit;
+const weekLabels=['Lun','Mar','Mi\u00e9','Jue','Vie','S\u00e1b','Dom'];
+['MO','TU','WE','TH','FR','SA','SU'].forEach((code,i)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=code;label.append(input,weekLabels[i]);$('remDays').append(label)});
 function calendarReminder(h){
- const time=prompt('Hora del recordatorio (HH:MM), por ejemplo 07:30','08:00');
- if(time===null)return;
- if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){alert('Escribe una hora v\u00e1lida.');return}
+ reminderHabit=h;$('remForm').reset();$('remHabit').textContent=h.name;
+ $('remDays').hidden=!Number(h.frequency);
+ const boxes=$('remDays').querySelectorAll('input');boxes[(new Date().getDay()+6)%7].checked=true;boxes[0].setCustomValidity('');
+ $('reminderDialog').showModal();
+}
+$('remCancel').onclick=()=>$('reminderDialog').close();
+$('remDays').onchange=()=>$('remDays').querySelector('input').setCustomValidity('');
+$('remForm').onsubmit=e=>{e.preventDefault();
+ const h=reminderHabit,time=$('remTime').value,parts=Array.from($('remDays').querySelectorAll(':checked'),x=>x.value);
+ if(Number(h.frequency)&&!parts.length){const b=$('remDays').querySelector('input');b.setCustomValidity('Selecciona al menos un d\u00eda.');b.reportValidity();return}
+ $('reminderDialog').close();
  const escape=s=>s.replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/[\r\n]+/g,' ');
  const weekly=Number(h.frequency)>0;
  let recurrence='FREQ=DAILY;INTERVAL='+(h.frequency==='alternate'?2:1);
- if(weekly){let days=prompt('D\u00edas del aviso, separados por comas (LU, MA, MI, JU, VI, SA, DO)','LU');
- if(days===null)return;const codes={LU:'MO',MA:'TU',MI:'WE',JU:'TH',VI:'FR',SA:'SA',DO:'SU'},parts=days.toUpperCase().split(',').map(x=>codes[x.trim()]);if(parts.includes(undefined)){alert('Revisa los d\u00edas ingresados.');return}recurrence='FREQ=WEEKLY;BYDAY='+[...new Set(parts)].join(',')}
+ if(weekly)recurrence='FREQ=WEEKLY;BYDAY='+parts.join(',');
  let start=new Date();start.setHours(...time.split(':').map(Number),0,0);
  if(start<new Date())start=shift(start,1);
  while(!scheduled(h,dateKey(start))||(weekly&&!recurrence.split('=')[2].split(',').includes(['SU','MO','TU','WE','TH','FR','SA'][start.getDay()])))start=shift(start,1);
@@ -40,19 +56,30 @@ function calendarReminder(h){
 }
 function download(name,data,type){RitmoDB.exportFile(name,data);return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('export').onclick=()=>{const cell=s=>'"'+String(s).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';let rows=[['H\u00e1bito','Inicio','Frecuencia','Fecha cumplida']];for(const h of habits)for(const day of h.days.length?h.days:[''])rows.push([h.name,h.start,h.frequency||'daily',day]);download('Ritmo-historial.csv','\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8')};
-function drawHeat(){
- const end=new Date(),start=shift(end,-((end.getDay()+6)%7)-51*7),grid=$('heat'),pick=$('filter').value,items=pick===''?habits:[habits[Number(pick)]];
- grid.replaceChildren();
- for(let i=0;i<364;i++){let d=shift(start,i),k=dateKey(d),n=items.filter(h=>h.days.includes(k)).length,b=document.createElement('button');b.disabled=k>dateKey(end);b.style.background=['#e7eee9','#9bd4aa','#4eac7a','#167356'][Math.min(n,3)];b.title=k+' \u00b7 '+n+' registros';b.setAttribute('aria-label',b.title);b.onclick=()=>{selected=d;render();$('caption').scrollIntoView()};grid.append(b)}
+function paintCalendar(grid,weeks,items){
+ const now=new Date(), today=dateKey(now), start=shift(now,-((now.getDay()+6)%7)-(weeks-1)*7), counts=new Map();
+ for(const h of items)for(const k of h.days)counts.set(k,(counts.get(k)||0)+1);
+ const cells=document.createDocumentFragment();
+ for(let i=0;i<weeks*7;i++){const d=shift(start,i),k=dateKey(d),n=counts.get(k)||0,b=document.createElement('button');
+ b.disabled=k>today;b.style.background=['#e1e8e4','var(--light)','var(--accent)','var(--dark)'][Math.min(3,n)];
+ b.title=k+' \u00b7 '+n+' cumplimientos';b.setAttribute('aria-label',b.title);
+ b.onclick=()=>{if($('stats')?.open)$('stats').close();selected=d;render();$('caption').scrollIntoView()};cells.append(b)}
+ grid.replaceChildren(cells);
 }
+function drawHeat(){
+ const pick=$('filter').value,grid=$('homeHeat');
+ paintCalendar($('heat'),Number($('weeks')?.value||52),pick===''?habits:[habits[Number(pick)]]);
+ if(grid)paintCalendar(grid,26,habits);
+}
+
 $('filter').onchange=drawHeat;
 render=function(){
  oldRender();let k=dateKey(selected),now=dateKey(new Date()),visible=habits.filter(h=>h.start<=k&&(!h.end||h.end>k)),goal=0,done=0;
- Array.from($('list').children).forEach((row,i)=>{let h=visible[i],weekly=Number(h.frequency)>0,checked=h.days.includes(k);
- if(!scheduled(h,k)&&!checked){row.remove();return}
- let count=weekCount(h,k);if(!weekly||count<Number(h.frequency)||checked){goal++;if(checked)done++}
- let detail=document.createElement('small');detail.textContent=weekly?count+' de '+h.frequency+' esta semana':h.frequency==='alternate'?'D\u00eda de por medio':'Cada d\u00eda';row.querySelector('label').append(detail);
- if(k===now&&!h.end){let b=document.createElement('button');b.textContent='Recordarme';b.onclick=()=>calendarReminder(h);row.append(b)}
+ Array.from($('list').children).forEach((row,i)=>{let h=visible[i],frequency=scheduleAt(h,k).frequency,weekly=Number(frequency)>0,checked=h.days.includes(k);
+ if(!scheduled(h,k)&&!checked&&!h.minutes?.[k]){row.remove();return}
+ let count=weekCount(h,k);if(!weekly||count<Number(frequency)||checked){goal++;if(checked)done++}
+ let detail=document.createElement('small');detail.textContent=weekly?count+' de '+frequency+' esta semana':frequency==='alternate'?'D\u00eda de por medio':'Cada d\u00eda';row.querySelector('label').append(detail);
+ 
  });
  if(visible.length&&!$('list').children.length)$('list').textContent='D\u00eda de descanso.';
  $('summary').textContent=goal?done+' de '+goal+' h\u00e1bitos cumplidos':'Sin metas pendientes para este d\u00eda';$('bar').value=goal?100*done/goal:0;
@@ -166,7 +193,19 @@ function drawStats(){const length=Number($('period').value),index=$('statsHabit'
 for(const [title,counts] of [['Cumplimientos',dates.map(k=>scope.filter(h=>h.days.includes(k)).length)],['Minutos registrados',dates.map(k=>scope.reduce((sum,h)=>sum+(h.minutes?.[k]||0),0))]]){
 const box=document.createElement('section'),head=document.createElement('h2'),plot=document.createElement('div'),axis=document.createElement('div'),detail=document.createElement('p');box.className='chartbox';plot.className='plot';axis.className='axis';head.textContent=title+' \u00b7 '+counts.reduce((a,b)=>a+b,0);const peak=Math.max(1,...counts);counts.forEach((n,i)=>{const bar=document.createElement('span');bar.tabIndex=0;bar.style.height=Math.max(1,120*n/peak)+'px';bar.title=dates[i]+' \u00b7 '+n;bar.setAttribute('aria-label',bar.title);bar.onclick=bar.onfocus=()=>detail.textContent=bar.title;plot.append(bar)});for(const d of [dates[0],dates.at(-1)]){let s=document.createElement('span');s.textContent=d;axis.append(s)}detail.textContent=counts.some(Boolean)?'Toca una barra para ver el valor diario.':'Sin registros en este periodo.';box.append(head,plot,axis,detail);$('graphs').append(box)}}
 $('period').onchange=$('statsHabit').onchange=drawStats;
-const before=render;render=function(){before();const k=dateKey(selected),rows=Array.from($('list').querySelectorAll('.row')),items=habits.filter(h=>h.start<=k&&(!h.end||h.end>k)&&(scheduled(h,k)||h.days.includes(k)));rows.forEach((row,i)=>{const h=items[i];if(!h)return;if(!h.target){if(k===dateKey(new Date())&&!h.end){const b=document.createElement('button');b.textContent='A\u00f1adir meta de tiempo';b.onclick=()=>{const value=prompt('Meta en minutos (1 a 1440)');if(value===null)return;const n=Number(value);if(Number.isInteger(n)&&n>=1&&n<=1440)save(habits.map(x=>x===h?{...x,target:n}:x));else alert('Ingresa minutos enteros entre 1 y 1440.')};row.append(b)}return}const check=row.querySelector('input');check.onchange=()=>{check.checked=h.days.includes(k);openTime(h,k)};const b=document.createElement('button');b.textContent=(h.minutes?.[k]??0)+' / '+h.target+' min';b.onclick=()=>openTime(h,k);row.append(b)})};render();
+const before=render;render=function(){before();const k=dateKey(selected),rows=Array.from($('list').querySelectorAll('.row')),items=habits.filter(h=>h.start<=k&&(!h.end||h.end>k)&&(scheduled(h,k)||h.days.includes(k)||h.minutes?.[k]));rows.forEach((row,i)=>{const h=items[i];if(!h)return;
+ const check=row.querySelector('input'),done=h.days.includes(k);
+ check.remove();if(done){const mark=document.createElement('span');mark.className='doneMark';mark.textContent='\u2713';mark.setAttribute('aria-label','Cumplido');row.querySelector('label').prepend(mark)}const primary=document.createElement('button');primary.className='logAction';
+ if(h.target){
+  const minutes=h.minutes?.[k]||0;
+  row.querySelector('small').append(' | '+minutes+' / '+h.target+' min');
+  primary.textContent=minutes?'Editar minutos':'Registrar minutos';primary.onclick=()=>openTime(h,k);
+ }else{
+  primary.textContent=done?'Hecho':'Marcar hecho';primary.setAttribute('aria-pressed',String(done));
+  primary.onclick=()=>save(habits.map(x=>x===h?{...h,days:done?h.days.filter(d=>d!==k):[...h.days,k]}:x));
+ }
+ row.append(primary);
+ if(k===dateKey(new Date())&&!h.end){const reminder=document.createElement('button');reminder.textContent='Recordarme';reminder.onclick=()=>calendarReminder(h);row.append(reminder)}})};render();
 }
 </script><script>
 if(ready){
@@ -176,4 +215,99 @@ if(ready){
  const markDemo=()=>{if(current().id==='ritmo-demo')$('profileName').textContent='Ejemplo \u00b7 Datos simulados'};
  const previous=activate;activate=function(){previous();markDemo()};markDemo();
 }
-</script></html>
+</script><style>#organize{width:min(92vw,680px);max-height:90dvh;box-sizing:border-box;overflow:auto;border:0;border-radius:18px;background:var(--paper);color:var(--dark)}#organize header{justify-content:space-between}.manageRow{padding:14px 0;border-top:1px solid #ddd}.manageRow strong{display:block;margin-bottom:7px}.manageRow button{margin:2px}#organize form{display:flex!important}</style>
+<dialog id="organize" aria-labelledby="organizeTitle"><header><strong id="organizeTitle">Organizar h&#225;bitos</strong><button id="closeOrg">Cerrar</button></header><section id="createHabit"><h2>Nuevo h&#225;bito</h2></section><section><h2>Mis h&#225;bitos</h2><div id="orgList"></div></section></dialog>
+<script>
+if(ready){
+const dialog=$('organize'),trigger=document.createElement('button');
+trigger.id='organizeButton';trigger.textContent='Organizar h\u00e1bitos';$('drawer').insertBefore(trigger,panel);
+const suggestions=Array.from($('drawer').querySelectorAll('section')).find(s=>s.querySelector('select[aria-label]')&&s!==panel);
+if(suggestions)dialog.append(suggestions);
+$('createHabit').append($('form'));$('form').hidden=false;
+$('stats').append(activity);document.querySelector('main h1').textContent='Registrar h\u00e1bitos';
+$('closeOrg').onclick=()=>dialog.close();trigger.onclick=()=>{$('drawer').close();drawOrganizer();dialog.showModal()};
+function drawOrganizer(){
+ const container=$('orgList');container.replaceChildren();
+ const activeItems=habits.filter(h=>!h.end);
+ if(!activeItems.length)container.textContent='Agrega un h\u00e1bito para empezar.';
+ activeItems.forEach((h,i)=>{
+ const row=document.createElement('div');row.className='manageRow';const title=document.createElement('strong');title.textContent=h.name;row.append(title);
+ function action(label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.onclick=fn;row.append(b)}
+ const frequencyLabel=document.createElement('label');frequencyLabel.textContent='Frecuencia ';
+ const selector=freq.cloneNode(true);selector.removeAttribute('id');selector.value=h.frequency||'daily';
+ selector.onchange=()=>{
+  const today=dateKey(new Date());
+  const periods=(h.scheduleHistory||[{from:h.start,frequency:h.frequency||'daily'}]).filter(p=>p.from<today);
+  periods.push({from:today,frequency:selector.value});
+  save(habits.map(x=>x===h?{...h,frequency:selector.value,scheduleHistory:periods}:x));
+ };
+ frequencyLabel.append(selector);row.append(frequencyLabel);
+ function move(delta){const next=[...habits],a=next.indexOf(h),b=next.indexOf(activeItems[i+delta]);[next[a],next[b]]=[next[b],next[a]];save(next)}
+ action('Subir',()=>move(-1),i===0);action('Bajar',()=>move(1),i===activeItems.length-1);
+ action('Renombrar',()=>{const name=prompt('Nombre del h\u00e1bito',h.name)?.trim();if(name&&name.length<=80)save(habits.map(x=>x===h?{...h,achievementCategory:h.achievementCategory||(/ejercicio|entrenamiento/i.test(h.name)?"exercise":/cello|chelo/i.test(h.name)?"cello":/entrevista/i.test(h.name)?"interview":/\bleer\b|lectura/i.test(h.name)?"reading":undefined),name}:x))});
+ if(!h.target)action('A\u00f1adir meta de tiempo',()=>{const n=Number(prompt('Meta en minutos (1 a 1440)'));if(Number.isInteger(n)&&n>=1&&n<=1440)save(habits.map(x=>x===h?{...h,target:n}:x))});
+ action('Recordarme',()=>calendarReminder(h));action('Archivar',()=>{if(confirm('\u00bfArchivar a partir de ma\u00f1ana y conservar el historial?'))save(habits.map(x=>x===h?{...h,end:dateKey(shift(new Date(),1))}:x))});container.append(row)
+ });
+}
+const previousRender=render;render=function(){previousRender();if(dialog.open)drawOrganizer();if(!habits.length)$('list').textContent='Crea tu primer h\u00e1bito en \u2630 \u2192 Organizar h\u00e1bitos.';};
+render()
+}
+</script><style>.logAction{background:var(--dark);color:white}.logAction[aria-pressed=true]{background:var(--light);color:var(--dark)}.manageRow label{display:block;margin:8px 0}</style><style>#homeHeat{display:grid;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(26,minmax(0,1fr));grid-auto-flow:column;gap:2px;max-width:570px}#homeHeat button{border:0;padding:0;border-radius:3px;aspect-ratio:1;width:100%}#achievements{box-sizing:border-box;width:min(94vw,560px);max-height:88vh;border:0;border-radius:18px;padding:22px;background:var(--paper);color:var(--dark)}#achievements header{justify-content:space-between}#achievements progress{display:block}</style><script>
+if(ready){
+ const home=document.createElement('section');home.innerHTML='<h2>Mi constancia</h2><small>26 semanas \u00b7 Cada columna es una semana. M\u00e1s oscuro indica m\u00e1s h\u00e1bitos cumplidos.</small><div id="homeHeat"></div>';
+ $('list').parentElement.after(home);
+ const label=document.createElement('label');label.textContent=' Periodo del calendario ';
+ const weeks=document.createElement('select');weeks.id='weeks';for(const n of [13,26,52,104])weeks.add(new Option(n+' semanas',n));weeks.value='52';weeks.onchange=drawHeat;label.append(weeks);activity.insertBefore(label,activity.querySelector('.scroll'));activity.querySelector('small').textContent='Toca un d\u00eda para abrir su registro.';drawHeat();
+ const dlg=document.createElement('dialog');dlg.id='achievements';dlg.setAttribute('aria-labelledby','awTitle');dlg.innerHTML='<header><strong id="awTitle">Mis logros</strong><button>Cerrar</button></header><p></p><div></div>';document.body.append(dlg);dlg.querySelector('button').onclick=()=>dlg.close();
+ const btn=document.createElement('button');btn.id='awOpen';btn.textContent='Logros';$('drawer').insertBefore(btn,panel);
+function category(h){
+ if(h.achievementCategory)return h.achievementCategory;
+ const name=h.name.toLowerCase();
+ if(/ejercicio|entrenamiento/.test(name))return 'exercise';
+ if(/cello|chelo/.test(name))return 'cello';
+ if(/entrevista/.test(name))return 'interview';
+ if(/\bleer\b|lectura/.test(name))return 'reading';
+ return 'other';
+}
+function calculateAwards(){
+ const daySet=new Set(), activeWeeks=new Set(), mix=new Map();
+ const reading=new Set(), exercise=new Set(), interview=new Set(), exerciseWeeks=new Set();
+ let count=0,total=0,maxTime=0,cello=0,celloDays=0,readMinutes=0,bestGoals=0,weeklyHits=0,returns=0,followups=0;
+ const week=k=>Math.floor((dayNumber(k)+3)/7);
+ function streak(values){let previous=-Infinity,run=0,best=0;for(const n of [...values].sort((a,b)=>a-b)){run=n===previous+1?run+1:1;best=Math.max(best,run);previous=n}return best}
+ for(const h of habits){
+  const group=category(h),entries=Object.entries(h.minutes||{}).filter(([,n])=>Number.isFinite(n)&&n>0),recorded=[...new Set([...h.days,...entries.map(([k])=>k)])].sort();
+  const sum=entries.reduce((s,[,n])=>s+n,0);total+=sum;maxTime=Math.max(maxTime,sum);
+  if(group==='cello'){cello+=sum;celloDays+=recorded.length}
+  if(group==='reading'){readMinutes+=sum;recorded.forEach(k=>reading.add(k))}
+  if(group==='interview')entries.forEach(([k])=>interview.add(k));
+  const completed=new Set(h.days),met=new Set();
+  for(const k of completed){count++;daySet.add(k);activeWeeks.add(week(k));if(group==='exercise')exercise.add(k);}
+  for(const k of [...completed].sort()){const w=week(k),rule=Number(scheduleAt(h,k).frequency);if(rule>0){const monday=w*7-3;let hits=0;for(let d=monday;d<=dayNumber(k);d++)if(completed.has(new Date(d*86400000).toISOString().slice(0,10)))hits++;if(hits>=rule)met.add(w)}}
+  weeklyHits+=met.size;bestGoals=Math.max(bestGoals,streak(met));if(group==='exercise')met.forEach(w=>exerciseWeeks.add(w));
+  for(let i=0;i<recorded.length;i++){
+   const k=recorded[i],w=week(k);
+   if(['cello','exercise','interview'].includes(group)){if(!mix.has(w))mix.set(w,new Set());mix.get(w).add(group)}
+   if(i&&dayNumber(k)-dayNumber(recorded[i-1])>=8){returns++;followups=Math.max(followups,h.days.filter(d=>d>k&&week(d)===w).length)}
+  }
+ }
+ return [
+ ['\ud83c\udf31','Primer paso',count,1,'cumplimiento'],['\u23f1\ufe0f','Cada minuto cuenta',total,10,'minutos registrados'],['\ud83d\udcc5','Diez d\u00edas activos',daySet.size,10,'d\u00edas con un h\u00e1bito cumplido'],
+ ['\ud83c\udfaf','Semana cumplida',weeklyHits,1,'meta semanal alcanzada'],['\ud83d\uddd3\ufe0f','Un mes a mi ritmo',bestGoals,4,'semanas consecutivas cumpliendo la meta del mismo h\u00e1bito semanal'],['\ud83c\udf33','Medio a\u00f1o presente',streak(activeWeeks),26,'semanas consecutivas con un cumplimiento'],
+ ['\ud83d\udd04','De vuelta',returns,1,'regreso tras siete d\u00edas completos sin registrar ese h\u00e1bito'],['\ud83d\udc63','Retom\u00e9 el paso',followups,2,'d\u00edas adicionales cumpliendo el h\u00e1bito en la semana del regreso'],
+ ['\u231b','Una hora dedicada',total,60,'minutos registrados'],['\ud83c\udfc5','Diez horas de pr\u00e1ctica',maxTime,600,'minutos en un mismo h\u00e1bito'],
+ ['\ud83d\udcaa','Me puse en movimiento',exercise.size,5,'d\u00edas cumpliendo ejercicio'],['\ud83d\udc5f','Movimiento constante',exerciseWeeks.size,4,'semanas cumpliendo la meta semanal de ejercicio'],
+ ['\ud83c\udfbb','Primer ensayo',celloDays,1,'d\u00eda de pr\u00e1ctica de cello'],['\ud83c\udfb6','Cien minutos de cello',cello,100,'minutos de cello'],
+ ['\ud83d\udcbc','Cinco d\u00edas de preparaci\u00f3n',interview.size,5,'d\u00edas con minutos de preparaci\u00f3n para entrevistas'],['\u2696\ufe0f','Una semana equilibrada',Math.max(0,...Array.from(mix.values(),v=>v.size)),3,'actividades en una semana: ejercicio, cello y entrevistas'],
+ ['\ud83d\udcd6','Primera lectura',reading.size,1,'d\u00eda de lectura'],['\ud83d\udd16','Cinco citas con un libro',reading.size,5,'d\u00edas distintos de lectura'],['\ud83d\udcda','Dos horas entre p\u00e1ginas',readMinutes,120,'minutos de lectura'],['\ud83e\udeb6','Una semana entre libros',streak(new Set([...reading].map(dayNumber))),7,'d\u00edas consecutivos de lectura'],
+ ['\u2728','Cuatro semanas activas',activeWeeks.size,4,'semanas con un h\u00e1bito cumplido']
+ ];
+}
+ const shelf=document.createElement('section');shelf.innerHTML='<h2>Logros alcanzados</h2><div id="badges"></div>';home.before(shelf);
+ const info=document.createElement('dialog');info.id='badgeInfo';info.setAttribute('aria-labelledby','badgeTitle');info.innerHTML='<h2 id="badgeTitle"></h2><p></p><button>Cerrar</button>';document.body.append(info);info.querySelector('button').onclick=()=>info.close();
+ function drawBadges(){const earned=calculateAwards().filter(a=>a[2]>=a[3]);shelf.hidden=!earned.length;$('badges').replaceChildren();for(const [icon,title,,goal,unit] of earned){const button=document.createElement('button');button.textContent=icon;button.title=title;button.setAttribute('aria-label',title);button.onclick=()=>{$('badgeTitle').textContent=icon+' '+title;info.querySelector('p').textContent=goal+' '+unit;info.showModal()};$('badges').append(button)}}
+ const savedRender=render;render=function(){savedRender();drawBadges()};drawBadges();
+ btn.onclick=()=>{const list=dlg.querySelector('div');list.replaceChildren();dlg.querySelector('p').textContent=current().name;
+ for(const [icon,title,total,goal,unit] of calculateAwards()){const card=document.createElement('section'),heading=document.createElement('strong'),detail=document.createElement('small'),bar=document.createElement('progress');heading.textContent=icon+' '+title;detail.textContent=Math.min(total,goal)+' de '+goal+' \u00b7 '+unit+' \u00b7 '+(total>=goal?'Alcanzado':'En progreso');bar.max=goal;bar.value=Math.min(total,goal);bar.setAttribute('aria-label',title);card.append(heading,detail,bar);list.append(card)}
+ $('drawer').close();dlg.showModal()};
+}</script><style>#badges{display:flex;gap:8px;flex-wrap:wrap}#badges button{font-size:24px;min-width:48px;min-height:48px}#badgeInfo{max-width:84vw;border:0;border-radius:18px;padding:24px;background:var(--paper);color:var(--dark)}</style></html>
