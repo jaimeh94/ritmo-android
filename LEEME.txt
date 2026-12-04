@@ -1,0 +1,3 @@
+Ritmo para Android · Proyecto para Android Studio
+Abra la carpeta que contiene settings.gradle en Android Studio (JDK 17, Gradle 8.9 y Android SDK 35). Si el IDE solicita una distribución local de Gradle, seleccione Gradle 8.9. Con Gradle 8.9 instalado, el comando gradle :app:assembleDebug produce app/build/outputs/apk/debug/app-debug.apk.
+Android mínimo 8.0. Los hábitos y cumplimientos se guardan en la base SQLite privada ritmo.db del teléfono. Desinstalar elimina los datos. La app comienza con una base vacía. Los datos del navegador son independientes. La exportación CSV sirve como informe. Los avisos se exportan en formato ICS para importarlos en el calendario.
